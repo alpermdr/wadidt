@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wadidt - What Did I Do Today?</title>
+    <meta name="description" content="Track your daily activities and see how you spend your time.">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/main.css">
+
+    <!-- Flatpickr for premium date picking -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
+    <!-- MDTimePicker for round clock time picking -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dmuy/MDTimePicker@v2.0.0/dist/mdtimepicker.css">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+</head>
+
+<body class="bg-dark text-light">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent border-bottom border-secondary mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <img src="icons/logo.svg" alt="wadidt logo" width="32" height="32" class="me-2"> wadidt
+            </a>
+        </div>
+    </nav>
+
+    <main class="container mb-5">
+        <header class="text-center mb-5">
+            <h1 class="display-4 fw-extrabold mb-2">What did you do today?</h1>
+            <p class="lead text-secondary">Manage your time, boost your productivity.</p>
+        </header>
+
+        <div class="row g-4">
+            <!-- Left Column: Actions -->
+            <div class="col-lg-5">
+                <div class="glass-card p-4 mb-4">
+                    <h3 class="h5 mb-4 d-flex align-items-center">
+                        <i data-lucide="plus-circle" class="me-2 text-primary"></i> Add New Activity
+                    </h3>
+
+                    <form id="activityForm">
+                        <div class="mb-3">
+                            <label class="form-label small text-secondary">Activity Name</label>
+                            <input type="text" id="activityName"
+                                class="form-control bg-dark border-secondary text-light"
+                                placeholder="e.g. Coding, Reading, Gym..." required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small text-secondary">Date</label>
+                            <input type="text" id="activityDate"
+                                class="form-control bg-dark border-secondary text-light date-picker" readonly required>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col">
+                                <label class="form-label small text-secondary">Start Time</label>
+                                <input type="text" id="startTime"
+                                    class="form-control bg-dark border-secondary text-light time-picker" readonly
+                                    required>
+                            </div>
+                            <div class="col">
+                                <label class="form-label small text-secondary">End Time</label>
+                                <input type="text" id="endTime"
+                                    class="form-control bg-dark border-secondary text-light time-picker" readonly
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-8">
+                                <label class="form-label small text-secondary">Category</label>
+                                <select id="category" class="form-select bg-dark border-secondary text-light">
+                                    <option value="work">Work</option>
+                                    <option value="study">Education</option>
+                                    <option value="leisure">Leisure/Rest</option>
+                                    <option value="health">Health/Sports</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-4">
+                                <label class="form-label small text-secondary">Color</label>
+                                <input type="color" id="activityColor"
+                                    class="form-control form-control-color bg-dark border-secondary w-100"
+                                    value="#6366f1" title="Choose activity color">
+                            </div>
+                        </div>
+
+                        <div id="otherTitleContainer" class="mb-3 d-none">
+                            <label class="form-label small text-secondary">Specific Topic (Other)</label>
+                            <input type="text" id="otherTitle" class="form-control bg-dark border-secondary text-light"
+                                placeholder="What else were you doing?">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 fw-bold py-2">
+                            Save Activity
+                        </button>
+                    </form>
+                </div>
+
+                <div class="glass-card p-4">
+                    <h3 class="h5 mb-4 d-flex align-items-center">
+                        <i data-lucide="list" class="me-2 text-primary"></i> My Timeline
+                    </h3>
+                    <div id="todayList" class="activity-list">
+                        <!-- Activities will be listed here -->
+                        <p class="text-center text-secondary py-4">No activities added yet.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Stats -->
+            <div class="col-lg-7">
+                <div class="glass-card p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h3 class="h5 mb-0 d-flex align-items-center">
+                            <i data-lucide="bar-chart-3" class="me-2 text-primary"></i> Analytics
+                        </h3>
+                        <select id="rangeSelect"
+                            class="form-select form-select-sm bg-dark border-secondary text-light w-auto">
+                            <option value="today">Today</option>
+                            <option value="week">Past Week</option>
+                            <option value="month">Past Month</option>
+                        </select>
+                    </div>
+
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+
+                    <div id="statsSummary" class="mt-4">
+                        <!-- Stats summary will be here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+    <!-- Flatpickr JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <!-- MDTimePicker JS -->
+    <script src="https://cdn.jsdelivr.net/gh/dmuy/MDTimePicker@v2.0.0/dist/mdtimepicker.js"></script>
+
+    <script src="js/storage.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('SW Registered'))
+                    .catch(err => console.log('SW Registration Failed', err));
+            });
+        }
+    </script>
+</body>
+
+</html>

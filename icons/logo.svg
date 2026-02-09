@@ -1,0 +1,31 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#a855f7;stop-opacity:1" />
+        </linearGradient>
+        <filter id="glass" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="10" />
+        </filter>
+        <filter id="shadow">
+            <feDropShadow dx="0" dy="10" stdDeviation="15" flood-opacity="0.3"/>
+        </filter>
+    </defs>
+    <!-- Background -->
+    <rect width="512" height="512" rx="128" fill="#0f172a"/>
+    
+    <!-- Stylized Clock/Hourglass shape -->
+    <g filter="url(#shadow)">
+        <path d="M256 120C180.89 120 120 180.89 120 256C120 331.11 180.89 392 256 392C331.11 392 392 331.11 392 256C392 180.89 331.11 120 256 120ZM256 368C194.151 368 144 317.849 144 256C144 194.151 194.151 144 256 144C317.849 144 368 194.151 368 256C368 317.849 317.849 368 256 368Z" fill="url(#grad1)"/>
+        
+        <!-- Hands of time -->
+        <rect x="248" y="160" width="16" height="100" rx="8" fill="white" fill-opacity="0.9" transform="rotate(-30 256 256)"/>
+        <rect x="248" y="180" width="16" height="80" rx="8" fill="white" fill-opacity="0.7" transform="rotate(70 256 256)"/>
+        
+        <!-- Center point -->
+        <circle cx="256" cy="256" r="12" fill="white"/>
+    </g>
+    
+    <!-- Glassmorphism accent -->
+    <path d="M120 256C120 180.89 180.89 120 256 120C331.11 120 392 180.89 392 256" stroke="white" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/>
+</svg>
